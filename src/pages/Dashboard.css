@@ -1,0 +1,118 @@
+.page-dashboard {
+  width: 100%;
+  text-align: left;
+  box-sizing: border-box;
+}
+
+.page-dashboard h1 {
+  font-size: 28px;
+  font-weight: 700;
+  color: #202522;
+  margin: 24px 0 0;
+  letter-spacing: normal;
+}
+
+.page-dashboard > h1:first-child {
+  margin-top: 0;
+}
+
+.page-dashboard .summary {
+  margin-top: 24px;
+  margin-bottom: 24px;
+  width: 100%;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.page-dashboard .my-class {
+  margin-top: 24px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  width: 100%;
+}
+
+.page-dashboard .activity-container {
+  margin-top: 24px;
+  width: 100%;
+  display: flex;
+  gap: 24px;
+  align-items: flex-start;
+}
+
+.page-dashboard .upcoming-class {
+  flex: 2;
+  min-width: 0;
+}
+
+.page-dashboard .upcoming-class h1,
+.page-dashboard .activity h1 {
+  margin-bottom: 16px;
+}
+
+.page-dashboard .activity {
+  flex: 1;
+  min-width: 0;
+}
+
+.page-dashboard .activity-panel {
+  margin: 0 auto;
+  padding: 16px;
+  background: #fff;
+  border: 1px solid #e1e5e8;
+  border-radius: 12px;
+  box-sizing: border-box;
+}
+
+.page-dashboard .activity-panel-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+
+.page-dashboard .activity-panel-header h3 {
+  font-size: 17px;
+  font-weight: 700;
+  color: #202522;
+  margin: 0;
+}
+
+.page-dashboard .activity-panel-header span {
+  font-size: 12px;
+  color: #59635c;
+}
+
+.page-dashboard .activity-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.page-dashboard .learning-info {
+  margin-top: 24px;
+  padding: 16px;
+  background: #dcfce9;
+  border-radius: 12px;
+  color: #006b32;
+  font-size: 12px;
+}
+
+.page-dashboard .learning-info p {
+  color: #465047;
+  line-height: 1.5;
+  margin: 5px 0 0 24px;
+}
+
+@media (max-width: 1024px) {
+  .page-dashboard .activity-container {
+    flex-direction: column;
+  }
+
+  .page-dashboard .upcoming-class,
+  .page-dashboard .activity {
+    width: 100%;
+  }
+}

@@ -1,0 +1,305 @@
+/* ==============================
+   COURSE CARD
+   ============================== */
+
+.course-card {
+  width: 100%;
+  max-width: 760px;
+  min-height: auto;
+
+  display: flex;
+  flex-direction: column;
+
+  padding: 28px;
+
+  background: #ffffff;
+  border: 1px solid #e5e9e6;
+  border-radius: 20px;
+
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
+
+  box-sizing: border-box;
+  text-align: left;
+}
+
+/* HEADER */
+
+.course-card .course-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.course-card .course-status {
+  padding: 6px 14px;
+  background: #dcfce7;
+  color: #006c35;
+  border-radius: 50px;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.course-card .course-meeting-status {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: #465148;
+  font-size: 15px;
+}
+
+.course-card .course-meeting-status svg {
+  width: 21px;
+  height: 21px;
+  stroke: #006c35;
+  stroke-width: 2.2;
+  fill: none;
+}
+
+/* INFORMATION */
+
+.course-card .course-information {
+  margin-top: 22px;
+}
+
+.course-card .course-title {
+  margin: 0;
+  color: #202522;
+  font-size: clamp(23px, 2.2vw, 32px);
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: normal;
+}
+
+.course-card .course-instructor {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 10px;
+  color: #465148;
+  font-size: 17px;
+}
+
+.course-card .course-instructor svg {
+  width: 21px;
+  height: 21px;
+  flex-shrink: 0;
+  stroke: currentColor;
+  stroke-width: 2.2;
+  fill: none;
+}
+
+/* STATISTICS */
+
+.course-card .course-statistics {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 18px;
+
+  margin-top: 28px;
+  padding: 13px 16px;
+
+  background: #f1f3f5;
+  border-radius: 12px;
+}
+
+.course-card .course-stat-item {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+
+  color: #465148;
+  font-size: 16px;
+  white-space: nowrap;
+}
+
+.course-card .course-stat-item svg {
+  width: 21px;
+  height: 21px;
+  flex-shrink: 0;
+  stroke: #006c35;
+  stroke-width: 2;
+  fill: none;
+}
+
+.course-card .stat-separator {
+  color: #414b42;
+  font-size: 17px;
+  font-weight: 700;
+}
+
+/* PROGRESS */
+
+.course-card .course-progress {
+  margin-top: 38px;
+}
+
+.course-card .progress-information {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+
+  margin-bottom: 10px;
+
+  color: #465148;
+  font-size: 16px;
+}
+
+.course-card .progress-information strong {
+  color: #006c35;
+  font-size: 17px;
+}
+
+.course-card .progress-track {
+  width: 100%;
+  height: 11px;
+  overflow: hidden;
+  background: #e5e7eb;
+  border-radius: 50px;
+}
+
+.course-card .progress-fill {
+  height: 100%;
+  background: #168044;
+  border-radius: inherit;
+  transition: width 0.3s ease;
+}
+
+/* BUTTON */
+
+.course-card .course-action {
+  min-height: 52px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+
+  margin-top: 25px;
+  padding: 4px 16px;
+
+  background: #168044;
+  color: #ffffff;
+
+  border-radius: 11px;
+  text-decoration: none;
+
+  font-size: 18px;
+  font-weight: 600;
+
+  transition: background 0.2s ease;
+  box-sizing: border-box;
+}
+
+.course-card .course-action:hover {
+  background: #096b35;
+}
+
+.course-card .course-action svg {
+  width: 22px;
+  height: 22px;
+  stroke: currentColor;
+  stroke-width: 2.2;
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* ==============================
+   TABLET
+   ============================== */
+
+@media (max-width: 768px) {
+  .course-card {
+    max-width: 100%;
+    padding: 22px;
+  }
+
+  .course-card .course-title {
+    font-size: 26px;
+  }
+
+  .course-card .course-statistics {
+    gap: 12px;
+  }
+
+  .course-card .course-stat-item {
+    font-size: 14px;
+  }
+
+  .course-card .course-progress {
+    margin-top: 30px;
+  }
+}
+
+/* ==============================
+   MOBILE
+   ============================== */
+
+@media (max-width: 480px) {
+  .course-card {
+    padding: 18px;
+    border-radius: 16px;
+  }
+
+  .course-card .course-header {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .course-card .course-status {
+    font-size: 13px;
+  }
+
+  .course-card .course-meeting-status {
+    font-size: 13px;
+  }
+
+  .course-card .course-title {
+    font-size: 23px;
+  }
+
+  .course-card .course-instructor {
+    font-size: 14px;
+  }
+
+  .course-card .course-statistics {
+    gap: 12px;
+    padding: 12px;
+    margin-top: 22px;
+  }
+
+  .course-card .course-stat-item {
+    font-size: 13px;
+  }
+
+  .course-card .course-stat-item svg {
+    width: 18px;
+    height: 18px;
+  }
+
+  .course-card .stat-separator {
+    font-size: 14px;
+  }
+
+  .course-card .course-progress {
+    margin-top: 28px;
+  }
+
+  .course-card .progress-information {
+    font-size: 12px;
+  }
+
+  .course-card .progress-information strong {
+    font-size: 14px;
+  }
+
+  .course-card .course-action {
+    min-height: 46px;
+    font-size: 16px;
+    margin-top: 20px;
+  }
+}

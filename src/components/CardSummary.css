@@ -1,0 +1,170 @@
+/* ==========================
+   ACTIVE CLASS CARD
+   ========================== */
+
+.active-class-card {
+  width: 100%;
+  min-height: 180px;
+  flex: 1 1 200px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 16px 24px;
+
+  background: #ffffff;
+  border: 1px solid #e5e9e6;
+  border-radius: 26px;
+
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.08);
+
+  box-sizing: border-box;
+  text-align: left;
+}
+
+/* ICON */
+
+.active-class-icon {
+  width: 88px;
+  height: 88px;
+  min-width: 88px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background: #dcfce7;
+  border-radius: 16px;
+
+  color: #006c35;
+}
+
+.active-class-icon svg {
+  width: 48px;
+  height: 48px;
+}
+
+/* CONTENT */
+
+.active-class-info {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+}
+
+.active-class-label {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 500;
+  letter-spacing: 2px;
+  color: #465148;
+  white-space: nowrap;
+}
+
+.active-class-count {
+  margin: 0;
+  font-size: 28px;
+  font-weight: 700;
+  line-height: 1.2;
+  color: #202522;
+}
+
+/* ==========================
+   TABLET
+   ========================== */
+
+@media (max-width: 768px) {
+  .active-class-card {
+    min-height: 180px;
+    padding: 28px;
+    gap: 24px;
+    border-radius: 22px;
+  }
+
+  .active-class-icon {
+    width: 72px;
+    height: 72px;
+    min-width: 72px;
+  }
+
+  .active-class-icon svg {
+    width: 40px;
+    height: 40px;
+  }
+
+  .active-class-label {
+    font-size: 18px;
+    letter-spacing: 1.5px;
+  }
+
+  .active-class-count {
+    font-size: 29px;
+  }
+}
+
+/* ==========================
+   MOBILE
+   ========================== */
+
+@media (max-width: 480px) {
+  .active-class-card {
+    min-height: 145px;
+    padding: 22px;
+    gap: 18px;
+    border-radius: 20px;
+  }
+
+  .active-class-icon {
+    width: 62px;
+    height: 62px;
+    min-width: 62px;
+    border-radius: 13px;
+  }
+
+  .active-class-icon svg {
+    width: 34px;
+    height: 34px;
+  }
+
+  .active-class-info {
+    gap: 6px;
+  }
+
+  .active-class-label {
+    font-size: 14px;
+    letter-spacing: 1.2px;
+  }
+
+  .active-class-count {
+    font-size: 25px;
+  }
+}
+
+/* ==========================
+   EXTRA SMALL MOBILE
+   ========================== */
+
+@media (max-width: 350px) {
+  .active-class-card {
+    padding: 16px;
+    gap: 14px;
+  }
+
+  .active-class-icon {
+    width: 52px;
+    height: 52px;
+    min-width: 52px;
+  }
+
+  .active-class-icon svg {
+    width: 29px;
+    height: 29px;
+  }
+
+  .active-class-label {
+    font-size: 12px;
+  }
+
+  .active-class-count {
+    font-size: 22px;
+  }
+}
