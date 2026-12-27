@@ -11,6 +11,7 @@ function TopNavbar({
   hasNotification = true,
   onNotificationClick,
   onProfileClick,
+  onLogout,
 }) {
   const [navigatedPage, setNavigatedPage] = useState(null)
 
@@ -82,6 +83,17 @@ function TopNavbar({
             <span className="user-status">{userStatus}</span>
           </span>
         </button>
+
+        {onLogout && (
+          <button
+            type="button"
+            className="logout-btn"
+            onClick={onLogout}
+            aria-label="Keluar dari akun"
+          >
+            Keluar
+          </button>
+        )}
       </div>
     </header>
   )

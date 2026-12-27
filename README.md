@@ -1,16 +1,47 @@
-# React + Vite
+# llc-r
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Struktur proyek:
 
-Currently, two official plugins are available:
+```text
+llc-r/
+├── app/   # Frontend (React + Vite)
+└── api/   # Backend REST API (Go net/http + GORM)
+```
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Frontend (`app/`)
 
-## React Compiler
+```bash
+cd app
+npm install
+npm run dev
+```
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Backend (`api/`)
 
-## Expanding the ESLint configuration
+REST API menggunakan package bawaan Go (`net/http`) dengan GORM (`gorm.io/gorm`) dan migrasi tabel otomatis (`AutoMigrate`).
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+### Menjalankan Migrasi Saja
+
+```bash
+cd api
+go run ./cmd/server -migrate-only
+```
+
+### Menjalankan Server REST API
+
+```bash
+cd api
+go run ./cmd/server
+```
+
+Konfigurasi environment variable (opsional):
+- `PORT` (default: `8080`)
+- `DB_DSN` (default: `llc_r.db`)
+
+Endpoint awal:
+- `GET /api/health`
+- `GET /api/courses`
+- `GET /api/courses/{id}`
+- `POST /api/courses`
+- `PUT /api/courses/{id}`
+- `DELETE /api/courses/{id}`
