@@ -7,7 +7,7 @@ import (
 
 	"gorm.io/gorm"
 
-	"llc-r/api/internal/handler"
+	"llc-r/backend/handler"
 )
 
 func New(db *gorm.DB) http.Handler {

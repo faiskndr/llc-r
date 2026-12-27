@@ -7,8 +7,8 @@ import (
 	"net/http/httptest"
 	"testing"
 
-	"llc-r/api/internal/database"
-	"llc-r/api/internal/router"
+	"llc-r/backend/database"
+	"llc-r/backend/router"
 )
 
 func setupTestRouter(t *testing.T) http.Handler {

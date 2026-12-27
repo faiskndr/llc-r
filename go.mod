@@ -1,4 +1,4 @@
-module llc-r/api
+module llc-r
 
 go 1.27.3
 

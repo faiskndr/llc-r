@@ -5,7 +5,7 @@ import (
 
 	"gorm.io/gorm"
 
-	"llc-r/api/internal/model"
+	"llc-r/backend/model"
 )
 
 // Migrate runs GORM AutoMigrate for all registered tables in dependency order.

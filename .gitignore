@@ -28,5 +28,7 @@ dist-ssr
 *.db
 *.exe
 api/bin/
+backend/bin/
 .env
+.vercel
 

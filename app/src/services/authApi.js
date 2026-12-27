@@ -1,5 +1,6 @@
+const DEFAULT_API_BASE_URL = import.meta.env.DEV ? 'http://localhost:8080' : ''
 const API_BASE_URL = (
-  import.meta.env.VITE_API_BASE_URL || 'http://localhost:8080'
+  import.meta.env.VITE_API_BASE_URL ?? DEFAULT_API_BASE_URL
 ).replace(/\/+$/, '')
 
 export class AuthApiError extends Error {
@@ -46,9 +47,10 @@ async function request(path, { method = 'GET', body, token, signal } = {}) {
     if (error?.name === 'AbortError') {
       throw error
     }
+    const target = API_BASE_URL || window.location.origin
     throw new AuthApiError(
       'Tidak dapat terhubung ke server API. Pastikan backend berjalan di ' +
-        API_BASE_URL +
+        target +
         '.',
       { isNetworkError: true }
     )

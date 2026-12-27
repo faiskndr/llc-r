@@ -1,6 +1,9 @@
 package config
 
-import "os"
+import (
+	"os"
+	"path/filepath"
+)
 
 type Config struct {
 	Port  string
@@ -15,7 +18,11 @@ func Load() Config {
 
 	dsn := os.Getenv("DB_DSN")
 	if dsn == "" {
-		dsn = "llc_r.db"
+		if os.Getenv("VERCEL") != "" {
+			dsn = filepath.Join(os.TempDir(), "llc_r.db")
+		} else {
+			dsn = "llc_r.db"
+		}
 	}
 
 	return Config{

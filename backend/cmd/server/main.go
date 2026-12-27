@@ -11,9 +11,9 @@ import (
 	"syscall"
 	"time"
 
-	"llc-r/api/internal/config"
-	"llc-r/api/internal/database"
-	"llc-r/api/internal/router"
+	"llc-r/backend/config"
+	"llc-r/backend/database"
+	"llc-r/backend/router"
 )
 
 func main() {

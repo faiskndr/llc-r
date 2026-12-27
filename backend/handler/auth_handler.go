@@ -14,7 +14,7 @@ import (
 
 	"gorm.io/gorm"
 
-	"llc-r/api/internal/model"
+	"llc-r/backend/model"
 )
 
 const (
