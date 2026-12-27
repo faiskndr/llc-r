@@ -4,9 +4,9 @@
 
 .course-card {
   width: 100%;
-  max-width: 760px;
   min-height: auto;
 
+  flex: 1 1;
   display: flex;
   flex-direction: column;
 
@@ -16,8 +16,7 @@
   border: 1px solid #e5e9e6;
   border-radius: 20px;
 
-  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
-
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.0);
   box-sizing: border-box;
   text-align: left;
 }

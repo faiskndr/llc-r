@@ -33,6 +33,7 @@ function Dashboard({
       <h1>Kelas Saya</h1>
       <div className="my-class">
         <CardClass />
+        <CardClass />
       </div>
 
       <div className="activity-container">

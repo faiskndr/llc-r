@@ -12,7 +12,7 @@
   letter-spacing: normal;
 }
 
-.page-dashboard > h1:first-child {
+.page-dashboard>h1:first-child {
   margin-top: 0;
 }
 
@@ -29,8 +29,8 @@
   margin-top: 24px;
   display: flex;
   flex-wrap: wrap;
-  gap: 16px;
   width: 100%;
+  gap: 12px;
 }
 
 .page-dashboard .activity-container {
@@ -42,7 +42,7 @@
 }
 
 .page-dashboard .upcoming-class {
-  flex: 2;
+  flex: 1;
   min-width: 0;
 }
 
@@ -107,7 +107,9 @@
 }
 
 @media (max-width: 1024px) {
-  .page-dashboard .activity-container {
+
+  .page-dashboard .activity-container,
+  .page-dashboard .my-class {
     flex-direction: column;
   }
 

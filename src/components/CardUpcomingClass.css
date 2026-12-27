@@ -1,7 +1,8 @@
 .schedule-container {
+  /* border: solid 1px #006b32; */
   width: 100%;
   max-width: 900px;
-  margin: 0 auto 16px;
+  margin: 0 0 16px;
   display: flex;
   flex-direction: column;
   gap: 16px;
@@ -281,6 +282,7 @@
 
 /* MOBILE */
 @media (max-width: 600px) {
+
   .live-card,
   .upcoming-card {
     padding: 16px;
