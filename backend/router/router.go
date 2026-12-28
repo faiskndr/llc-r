@@ -8,6 +8,7 @@ import (
 	"gorm.io/gorm"
 
 	"llc-r/backend/handler"
+	"llc-r/backend/middleware"
 )
 
 func New(db *gorm.DB) http.Handler {
@@ -15,11 +16,14 @@ func New(db *gorm.DB) http.Handler {
 
 	authHandler := handler.NewAuthHandler(db)
 	courseHandler := handler.NewCourseHandler(db)
+	dashboardHandler := handler.NewDashboardHandler(db)
+	authMiddleware := middleware.AuthMiddleware(db)
 
 	mux.HandleFunc("GET /api/health", handler.Health)
 
 	mux.HandleFunc("POST /api/auth/login", authHandler.Login)
-	mux.HandleFunc("GET /api/auth/me", authHandler.Me)
+	// mux.HandleFunc("GET /api/auth/me", authHandler.Me)
+	mux.Handle("GET /api/auth/me", authMiddleware(http.HandlerFunc(authHandler.Me)))
 	mux.HandleFunc("POST /api/auth/logout", authHandler.Logout)
 
 	mux.HandleFunc("GET /api/courses", courseHandler.List)
@@ -28,22 +32,12 @@ func New(db *gorm.DB) http.Handler {
 	mux.HandleFunc("PUT /api/courses/{id}", courseHandler.Update)
 	mux.HandleFunc("DELETE /api/courses/{id}", courseHandler.Delete)
 
-	return withLogging(withCORS(mux))
-}
+	mux.Handle("GET /api/dashboard/summary", authMiddleware(http.HandlerFunc(dashboardHandler.Summary)))
+	mux.Handle("GET /api/dashboard/my-class", authMiddleware(http.HandlerFunc(dashboardHandler.MyClass)))
+	mux.Handle("GET /api/dashboard/upcoming-class", authMiddleware(http.HandlerFunc(dashboardHandler.UpcomingClass)))
+	mux.Handle("GET /api/dashboard/activity", authMiddleware(http.HandlerFunc(dashboardHandler.Activity)))
 
-func withCORS(next http.Handler) http.Handler {
-	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-		w.Header().Set("Access-Control-Allow-Origin", "*")
-		w.Header().Set("Access-Control-Allow-Methods", "GET, POST, PUT, PATCH, DELETE, OPTIONS")
-		w.Header().Set("Access-Control-Allow-Headers", "Content-Type, Authorization")
-
-		if r.Method == http.MethodOptions {
-			w.WriteHeader(http.StatusNoContent)
-			return
-		}
-
-		next.ServeHTTP(w, r)
-	})
+	return withLogging(middleware.CORSMiddleware(mux))
 }
 
 func withLogging(next http.Handler) http.Handler {
@@ -53,4 +47,3 @@ func withLogging(next http.Handler) http.Handler {
 		log.Printf("%s %s (%s)", r.Method, r.URL.Path, time.Since(start))
 	})
 }
-

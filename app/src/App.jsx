@@ -8,6 +8,7 @@ import './App.css'
 function App() {
   const {
     user,
+    token,
     status,
     isLoading,
     isVerifyingSession,
@@ -92,7 +93,7 @@ function App() {
           onLogout={logout}
         />
         <main className="content-area">
-          <Dashboard />
+          <Dashboard token={token} />
         </main>
       </div>
     </>

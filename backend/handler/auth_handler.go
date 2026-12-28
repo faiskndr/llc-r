@@ -14,6 +14,7 @@ import (
 
 	"gorm.io/gorm"
 
+	"llc-r/backend/helpers"
 	"llc-r/backend/model"
 )
 
@@ -126,7 +127,7 @@ func (h *AuthHandler) Login(w http.ResponseWriter, r *http.Request) {
 
 	session := model.UserSession{
 		UserID:           user.ID,
-		RefreshTokenHash: hashToken(rawToken),
+		RefreshTokenHash: helpers.HashToken(rawToken),
 		RememberMe:       req.Remember,
 		UserAgent:        userAgentPtr,
 		IPAddress:        ipAddrPtr,
@@ -156,23 +157,9 @@ func (h *AuthHandler) Login(w http.ResponseWriter, r *http.Request) {
 }
 
 func (h *AuthHandler) Me(w http.ResponseWriter, r *http.Request) {
-	token, ok := extractBearerToken(r)
+	session, ok := r.Context().Value("session").(*model.UserSession)
 	if !ok {
-		WriteError(w, http.StatusUnauthorized, "missing or invalid authorization header")
-		return
-	}
-
-	var session model.UserSession
-	err := h.db.
-		Preload("User").
-		Where("refresh_token_hash = ? AND revoked_at IS NULL AND expires_at > ?", hashToken(token), time.Now()).
-		First(&session).Error
-	if err != nil {
-		if errors.Is(err, gorm.ErrRecordNotFound) {
-			WriteError(w, http.StatusUnauthorized, "invalid or expired session")
-			return
-		}
-		WriteError(w, http.StatusInternalServerError, "failed to verify session")
+		WriteError(w, http.StatusUnauthorized, "invalid or expired session")
 		return
 	}
 
@@ -196,7 +183,7 @@ func (h *AuthHandler) Logout(w http.ResponseWriter, r *http.Request) {
 	now := time.Now()
 	result := h.db.
 		Model(&model.UserSession{}).
-		Where("refresh_token_hash = ? AND revoked_at IS NULL", hashToken(token)).
+		Where("refresh_token_hash = ? AND revoked_at IS NULL", helpers.HashToken(token)).
 		Update("revoked_at", now)
 	if result.Error != nil {
 		WriteError(w, http.StatusInternalServerError, "failed to revoke session")
@@ -242,11 +229,6 @@ func generateSessionToken() (string, error) {
 		return "", err
 	}
 	return hex.EncodeToString(buf), nil
-}
-
-func hashToken(rawToken string) string {
-	sum := sha256.Sum256([]byte(rawToken))
-	return hex.EncodeToString(sum[:])
 }
 
 func extractBearerToken(r *http.Request) (string, bool) {
